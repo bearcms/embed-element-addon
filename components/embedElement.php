@@ -24,6 +24,7 @@ $allowedHosts = [
     'slideshare.net',
     'www.slideshare.net',
     'sway.com',
+    'sway.cloud.microsoft'
 ];
 
 $value = (string)$component->value;
@@ -110,6 +111,17 @@ if (strlen($url) > 0) {
                 } else {
                     $url = $result;
                 }
+            }
+        }
+        if (!$updated) {
+            $matches = [];
+            if (preg_match('/\/\/sway\.cloud\.microsoft\/(.*)/', $url, $matches)) {
+                if (strpos($matches[1], 's/') === 0 && strpos($matches[1], '/embed') !== false) {
+                    $url = str_replace($matches[0], '//sway.cloud.microsoft/' . $matches[1], $url);
+                } else {
+                    $url = str_replace($matches[0], '//sway.cloud.microsoft/s/' . $matches[1] . '/embed', $url);
+                }
+                $updated = true;
             }
         }
     }
